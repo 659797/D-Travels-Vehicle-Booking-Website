@@ -1,1 +1,6 @@
 
+User-agent: *
+Allow: /
+
+Sitemap: https://659797.github.io/D-Travels-Vehicle-Booking-Website/sitemap.xml
+
