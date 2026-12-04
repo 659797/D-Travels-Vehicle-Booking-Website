@@ -2,31 +2,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="google-site-verification" content="p19n1AjCzpZozn1RXJfw9NwTJxkPF-ZADuiPUCh0r1A" />
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="D Travels offers comfortable and reliable vehicle hire and travel packages across Sri Lanka.">
     <title>D Travels | Premium Vehicle Hire Sri Lanka</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<!-- NAVIGATION -->
 <header class="navbar">
     <a href="#" class="logo">D<span>TRAVELS</span></a>
+
     <nav>
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#vehicles">Vehicles</a>
+        <a href="#packages">Packages</a>
         <a href="#booking">Booking</a>
     </nav>
-    <a class="nav-contact" href="https://wa.me/94772933601">Contact Us</a>
+
+    <a class="nav-contact" href="https://wa.me/94772933601" target="_blank">
+        Contact Us
+    </a>
 </header>
 
+<!-- HERO SECTION -->
 <section class="hero" id="home">
     <div class="hero-content">
         <p class="eyebrow">TRAVEL IN COMFORT</p>
+
         <h1>Your Journey.<br><span>Our Priority.</span></h1>
-        <p>Reliable and comfortable vehicle hire services for your journeys across Sri Lanka.</p>
+
+        <p>
+            Reliable and comfortable vehicle hire services
+            for your journeys across Sri Lanka.
+        </p>
+
         <div class="hero-buttons">
             <a href="#vehicles" class="btn btn-gold">Explore Vehicles</a>
             <a href="#booking" class="btn btn-outline">Book a Ride</a>
@@ -34,285 +46,271 @@
     </div>
 </section>
 
+<!-- ABOUT SECTION -->
 <section class="about section" id="about">
+
     <div class="section-heading">
         <p class="eyebrow">ABOUT D TRAVELS</p>
         <h2>Travel with <span>Confidence</span></h2>
-        <p>Discover a better way to travel with comfortable vehicles and convenient booking.</p>
+        <p>
+            Discover a better way to travel with comfortable
+            vehicles and convenient booking.
+        </p>
     </div>
 
     <div class="service-grid">
+
         <div class="service-card">
             <div class="service-icon">01</div>
             <h3>Comfortable Vehicles</h3>
-            <p>Choose from a range of vehicles for your travel requirements.</p>
+            <p>
+                Choose from a range of vehicles for your
+                travel requirements.
+            </p>
         </div>
+
         <div class="service-card">
             <div class="service-icon">02</div>
             <h3>Transparent Pricing</h3>
-            <p>View the sample per-kilometre rates before making an inquiry.</p>
+            <p>
+                View the sample per-kilometre rates before
+                making an inquiry.
+            </p>
         </div>
+
         <div class="service-card">
             <div class="service-icon">03</div>
             <h3>Easy Booking</h3>
-            <p>Send your booking inquiry directly through WhatsApp.</p>
+            <p>
+                Send your booking inquiry directly through WhatsApp.
+            </p>
         </div>
+
     </div>
 </section>
 
+<!-- VEHICLES SECTION -->
 <section class="vehicles section" id="vehicles">
+
     <div class="section-heading">
         <p class="eyebrow">OUR FLEET</p>
         <h2>Choose Your <span>Vehicle</span></h2>
-        <p>Explore our vehicle selection and find the right ride for your journey.</p>
+        <p>
+            Explore our vehicle selection and find the right
+            ride for your journey.
+        </p>
     </div>
 
-    <div class="vehicle-grid">
-
-        <article class="vehicle-card">
-            <div class="vehicle-image">
-                <img src="https://imagecdn.zigwheels.ae/large/gallery/color/40/997/toyota-prius-color-802224.jpg?tr=w-930" alt="Toyota Prius" loading="lazy">
-            </div>
-            <div class="vehicle-info">
-                <span class="vehicle-type">HYBRID CAR</span>
-                <h3>Toyota Prius</h3>
-                <div class="vehicle-bottom">
-                    <p>Rs. 100 <small>/ km</small></p>
-                    <button onclick="showVehicleDetails('Toyota Prius')">View Details</button>
-                </div>
-                <button class="book-card" onclick="selectVehicle('Toyota Prius')">Book Vehicle</button>
-            </div>
-        </article>
-
-        <article class="vehicle-card">
-            <div class="vehicle-image">
-                <img src="https://i.pinimg.com/736x/05/c1/9d/05c19d9b7a42e055038db38b5a1d7bef.jpg" alt="Toyota KDH" loading="lazy">
-            </div>
-            <div class="vehicle-info">
-                <span class="vehicle-type">VAN</span>
-                <h3>Toyota KDH</h3>
-                <div class="vehicle-bottom">
-                    <p>Rs. 150 <small>/ km</small></p>
-                    <button onclick="showVehicleDetails('Toyota KDH')">View Details</button>
-                </div>
-                <button class="book-card" onclick="selectVehicle('Toyota KDH')">Book Vehicle</button>
-            </div>
-        </article>
-
-        <article class="vehicle-card">
-            <div class="vehicle-image">
-                <img src="https://static.carfromjapan.com/car_810eda4f-1ce8-4b30-905b-26bacd13e9a3" alt="Toyota Noah" loading="lazy">
-            </div>
-            <div class="vehicle-info">
-                <span class="vehicle-type">FAMILY VAN</span>
-                <h3>Toyota Noah</h3>
-                <div class="vehicle-bottom">
-                    <p>Rs. 130 <small>/ km</small></p>
-                    <button onclick="showVehicleDetails('Toyota Noah')">View Details</button>
-                </div>
-                <button class="book-card" onclick="selectVehicle('Toyota Noah')">Book Vehicle</button>
-            </div>
-        </article>
-
-        <article class="vehicle-card">
-            <div class="vehicle-image">
-                <img src="https://img.autotrader.co.za/12648764" alt="Toyota Fortuner" loading="lazy">
-            </div>
-            <div class="vehicle-info">
-                <span class="vehicle-type">SUV</span>
-                <h3>Toyota Fortuner</h3>
-                <div class="vehicle-bottom">
-                    <p>Rs. 180 <small>/ km</small></p>
-                    <button onclick="showVehicleDetails('Toyota Fortuner')">View Details</button>
-                </div>
-                <button class="book-card" onclick="selectVehicle('Toyota Fortuner')">Book Vehicle</button>
-            </div>
-        </article>
-
-        <article class="vehicle-card">
-            <div class="vehicle-image">
-                <img src="https://image.news.livedoor.com/newsimage/stf/8/0/8048a_1568_f088a548a2edc024d5939358ef66613d.jpg" alt="Toyota Axio" loading="lazy">
-            </div>
-            <div class="vehicle-info">
-                <span class="vehicle-type">SEDAN</span>
-                <h3>Toyota Axio</h3>
-                <div class="vehicle-bottom">
-                    <p>Rs. 110 <small>/ km</small></p>
-                    <button onclick="showVehicleDetails('Toyota Axio')">View Details</button>
-                </div>
-                <button class="book-card" onclick="selectVehicle('Toyota Axio')">Book Vehicle</button>
-            </div>
-        </article>
-
-        <article class="vehicle-card">
-            <div class="vehicle-image">
-                <img src="https://img.goo-net.com/sss/magazine/2022/04/21/1650527592.jpg" alt="Toyota Aqua" loading="lazy">
-            </div>
-            <div class="vehicle-info">
-                <span class="vehicle-type">HYBRID CAR</span>
-                <h3>Toyota Aqua</h3>
-                <div class="vehicle-bottom">
-                    <p>Rs. 90 <small>/ km</small></p>
-                    <button onclick="showVehicleDetails('Toyota Aqua')">View Details</button>
-                </div>
-                <button class="book-card" onclick="selectVehicle('Toyota Aqua')">Book Vehicle</button>
-            </div>
-        </article>
-
-        <article class="vehicle-card">
-            <div class="vehicle-image">
-                <img src="images/toyota-vitz.jpg" data-fallback="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1000" alt="Toyota Vitz" loading="lazy">
-            </div>
-            <div class="vehicle-info">
-                <span class="vehicle-type">HATCHBACK</span>
-                <h3>Toyota Vitz</h3>
-                <div class="vehicle-bottom">
-                    <p>Rs. 90 <small>/ km</small></p>
-                    <button onclick="showVehicleDetails('Toyota Vitz')">View Details</button>
-                </div>
-                <button class="book-card" onclick="selectVehicle('Toyota Vitz')">Book Vehicle</button>
-            </div>
-        </article>
-
-        <article class="vehicle-card">
-            <div class="vehicle-image">
-                <img src="https://media.toyota-gib.com/web/models/corolla/zre182r-gefnkn/zre182r-gefnkn-g1.jpg" alt="Toyota Corolla" loading="lazy">
-            </div>
-            <div class="vehicle-info">
-                <span class="vehicle-type">SEDAN</span>
-                <h3>Toyota Corolla</h3>
-                <div class="vehicle-bottom">
-                    <p>Rs. 120 <small>/ km</small></p>
-                    <button onclick="showVehicleDetails('Toyota Corolla')">View Details</button>
-                </div>
-                <button class="book-card" onclick="selectVehicle('Toyota Corolla')">Book Vehicle</button>
-            </div>
-        </article>
-
-        <article class="vehicle-card">
-            <div class="vehicle-image">
-                <img src="https://img.goo-net.com/sss/magazine/2022/09/30/1664539197.jpg" alt="Honda Vezel" loading="lazy">
-            </div>
-            <div class="vehicle-info">
-                <span class="vehicle-type">SUV</span>
-                <h3>Honda Vezel</h3>
-                <div class="vehicle-bottom">
-                    <p>Rs. 160 <small>/ km</small></p>
-                    <button onclick="showVehicleDetails('Honda Vezel')">View Details</button>
-                </div>
-                <button class="book-card" onclick="selectVehicle('Honda Vezel')">Book Vehicle</button>
-            </div>
-        </article>
-
-        <article class="vehicle-card">
-            <div class="vehicle-image">
-                <img src="https://n.sinaimg.cn/tj/crawl/163/w550h413/20221028/96c7-6ab336d63dc74a74826cccf9c2f9e73d.jpg" alt="Toyota Hiace" loading="lazy">
-            </div>
-            <div class="vehicle-info">
-                <span class="vehicle-type">PASSENGER VAN</span>
-                <h3>Toyota Hiace</h3>
-                <div class="vehicle-bottom">
-                    <p>Rs. 180 <small>/ km</small></p>
-                    <button onclick="showVehicleDetails('Toyota Hiace')">View Details</button>
-                </div>
-                <button class="book-card" onclick="selectVehicle('Toyota Hiace')">Book Vehicle</button>
-            </div>
-        </article>
-
+    <div class="vehicle-grid" id="vehicleGrid">
+        <p class="loading-message">Loading our vehicles...</p>
     </div>
+
 </section>
 
+<!-- TRAVEL PACKAGES SECTION -->
+<section class="packages section" id="packages">
+
+    <div class="section-heading">
+        <p class="eyebrow">EXPLORE SRI LANKA</p>
+        <h2>Our Travel <span>Packages</span></h2>
+        <p>
+            Discover exciting destinations and explore
+            our available travel packages.
+        </p>
+    </div>
+
+    <div class="package-grid" id="packageGrid">
+        <p class="loading-message">Loading travel packages...</p>
+    </div>
+
+</section>
+
+<!-- BOOKING SECTION -->
 <section class="booking section" id="booking">
+
     <div class="section-heading">
         <p class="eyebrow">RESERVE YOUR RIDE</p>
         <h2>Book Your <span>Journey</span></h2>
-        <p>Complete the form and send your inquiry through WhatsApp.</p>
+        <p>
+            Complete the form and send your inquiry through WhatsApp.
+        </p>
     </div>
 
     <form id="bookingForm">
+
         <div class="form-grid">
+
             <div class="form-group">
                 <label for="customerName">Your Name</label>
-                <input type="text" id="customerName" placeholder="Enter your name" required>
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter your name"
+                    required
+                >
             </div>
+
             <div class="form-group">
                 <label for="customerPhone">Phone Number</label>
-                <input type="tel" id="customerPhone" placeholder="Enter your phone number" required>
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    placeholder="Enter your phone number"
+                    required
+                >
             </div>
+
             <div class="form-group full-width">
                 <label for="vehicle">Select Vehicle</label>
                 <select id="vehicle" required>
-                    <option value="">Choose a vehicle</option>
-                    <option>Toyota Prius</option>
-                    <option>Toyota KDH</option>
-                    <option>Toyota Noah</option>
-                    <option>Toyota Fortuner</option>
-                    <option>Toyota Axio</option>
-                    <option>Toyota Aqua</option>
-                    <option>Toyota Vitz</option>
-                    <option>Toyota Corolla</option>
-                    <option>Honda Vezel</option>
-                    <option>Toyota Hiace</option>
+                    <option value="">Loading available vehicles...</option>
                 </select>
             </div>
+
             <div class="form-group">
                 <label for="travelDate">Travel Date</label>
-                <input type="date" id="travelDate" required>
+                <input
+                    type="date"
+                    id="travelDate"
+                    required
+                >
             </div>
+
             <div class="form-group">
                 <label for="distance">Estimated Distance (KM)</label>
-                <input type="number" id="distance" min="1" placeholder="Enter distance" required>
+                <input
+                    type="number"
+                    id="distance"
+                    min="1"
+                    placeholder="Enter distance"
+                    required
+                >
             </div>
+
             <div class="form-group">
                 <label for="pickup">Pickup Location</label>
-                <input type="text" id="pickup" placeholder="Pickup location" required>
+                <input
+                    type="text"
+                    id="pickup"
+                    placeholder="Pickup location"
+                    required
+                >
             </div>
+
             <div class="form-group">
                 <label for="destination">Destination</label>
-                <input type="text" id="destination" placeholder="Destination" required>
+                <input
+                    type="text"
+                    id="destination"
+                    placeholder="Destination"
+                    required
+                >
             </div>
+
         </div>
 
         <div class="price-estimate">
             <span>Estimated Trip Price</span>
             <strong id="estimatedPrice">Rs. 0</strong>
-            <small>Final price will be confirmed by D Travels.</small>
+            <small>
+                Final price will be confirmed by D Travels.
+            </small>
         </div>
 
-        <button type="submit" class="btn btn-gold submit-btn">Send Booking Inquiry via WhatsApp</button>
+        <button type="submit" class="btn btn-gold submit-btn">
+            Send Booking Inquiry via WhatsApp
+        </button>
+
     </form>
+
 </section>
 
+<!-- VEHICLE DETAILS MODAL -->
 <div class="vehicle-modal" id="vehicleModal">
+
     <div class="modal-content">
-        <button class="modal-close" onclick="closeVehicleDetails()">×</button>
+
+        <button
+            class="modal-close"
+            onclick="closeVehicleDetails()"
+            aria-label="Close vehicle details"
+        >
+            ×
+        </button>
+
         <div class="modal-image">
             <img id="modalVehicleImage" src="" alt="Vehicle">
         </div>
+
         <div class="modal-details">
+
             <p class="eyebrow">VEHICLE INFORMATION</p>
+
             <h2 id="modalVehicleName"></h2>
+
             <p id="modalVehicleDescription"></p>
+
             <div class="modal-specs">
-                <div><span>Passengers</span><strong id="modalPassengers"></strong></div>
-                <div><span>Luggage</span><strong id="modalLuggage"></strong></div>
-                <div><span>Vehicle Type</span><strong id="modalType"></strong></div>
-                <div><span>Rate</span><strong id="modalRate"></strong></div>
+
+                <div>
+                    <span>Passengers</span>
+                    <strong id="modalPassengers"></strong>
+                </div>
+
+                <div>
+                    <span>Luggage</span>
+                    <strong id="modalLuggage"></strong>
+                </div>
+
+                <div>
+                    <span>Vehicle Type</span>
+                    <strong id="modalType"></strong>
+                </div>
+
+                <div>
+                    <span>Rate</span>
+                    <strong id="modalRate"></strong>
+                </div>
+
             </div>
+
             <h4>Features</h4>
+
             <ul id="modalFeatures"></ul>
-            <button class="btn btn-gold" id="modalBookButton">Book This Vehicle</button>
+
+            <button class="btn btn-gold" id="modalBookButton">
+                Book This Vehicle
+            </button>
+
         </div>
+
     </div>
+
 </div>
 
+<!-- FOOTER -->
 <footer>
+
     <a href="#" class="logo">D<span>TRAVELS</span></a>
+
     <p>Comfortable journeys. Reliable service.</p>
-    <p>WhatsApp: 077 293 3601</p>
+
+    <p>
+        WhatsApp:
+        <a href="https://wa.me/94772933601" target="_blank">
+            077 293 3601
+        </a>
+    </p>
+
     <small>© 2026 D Travels. All rights reserved.</small>
+
 </footer>
 
+<!-- SUPABASE LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+<!-- WEBSITE JAVASCRIPT -->
 <script src="script.js"></script>
+
 </body>
 </html>
