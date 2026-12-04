@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D Travels | Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- LOGIN -->
+    <section id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <a class="logo" href="index.html">D<span>TRAVELS</span></a>
+            <p class="eyebrow">MANAGEMENT PORTAL</p>
+            <h1>Welcome Back</h1>
+            <p class="muted">Sign in to manage your travel business.</p>
+
+            <form id="loginForm">
+                <label for="username">Username</label>
+                <input id="username" type="text" placeholder="Enter username" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password" placeholder="Enter password" required>
+
+                <p id="loginError" class="error"></p>
+                <button class="primary-btn" type="submit">Sign In</button>
+            </form>
+
+            <a class="back-link" href="index.html">← Back to website</a>
+        </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="dashboard hidden">
+
+        <aside class="sidebar">
+            <a class="logo" href="index.html">D<span>TRAVELS</span></a>
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <button class="nav-item active" data-view="overview">
+                <span>▦</span> Overview
+            </button>
+            <button class="nav-item" data-view="vehicles">
+                <span>🚘</span> Vehicles
+            </button>
+            <button class="nav-item" data-view="packages">
+                <span>✈</span> Packages
+            </button>
+
+            <div class="sidebar-bottom">
+                <a href="index.html" target="_blank">↗ View Website</a>
+                <button id="logoutBtn">⇥ Log Out</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">D TRAVELS MANAGEMENT</p>
+                    <h1 id="pageTitle">Dashboard Overview</h1>
+                </div>
+                <div class="admin-profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Website Manager</small>
+                    </div>
+                </div>
+            </header>
+
+            <!-- OVERVIEW -->
+            <section id="overviewView" class="view">
+                <div class="welcome-panel">
+                    <div>
+                        <p class="eyebrow">WELCOME TO YOUR DASHBOARD</p>
+                        <h2>Manage your business.<br><span>Your way.</span></h2>
+                        <p>Update your fleet and travel packages from one place.</p>
+                    </div>
+                    <div class="welcome-icon">D</div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Total Vehicles</span>
+                        <strong id="vehicleCount">0</strong>
+                        <small>Vehicles in your fleet</small>
+                    </div>
+                    <div class="stat-card">
+                        <span>Available Vehicles</span>
+                        <strong id="availableCount">0</strong>
+                        <small>Currently marked available</small>
+                    </div>
+                    <div class="stat-card">
+                        <span>Travel Packages</span>
+                        <strong id="packageCount">0</strong>
+                        <small>Packages created</small>
+                    </div>
+                </div>
+
+                <div class="quick-panel">
+                    <div>
+                        <p class="eyebrow">QUICK ACTIONS</p>
+                        <h2>What would you like to manage?</h2>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="primary-btn" data-go="vehicles">+ Manage Vehicles</button>
+                        <button class="secondary-btn" data-go="packages">+ Manage Packages</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VEHICLES -->
+            <section id="vehiclesView" class="view hidden">
+                <div class="section-toolbar">
+                    <div>
+                        <h2>Your Fleet</h2>
+                        <p class="muted">Add vehicles and update their information.</p>
+                    </div>
+                    <button class="primary-btn" id="addVehicleBtn">+ Add Vehicle</button>
+                </div>
+                <div id="vehicleList" class="management-grid"></div>
+            </section>
+
+            <!-- PACKAGES -->
+            <section id="packagesView" class="view hidden">
+                <div class="section-toolbar">
+                    <div>
+                        <h2>Travel Packages</h2>
+                        <p class="muted">Create and manage your travel offers.</p>
+                    </div>
+                    <button class="primary-btn" id="addPackageBtn">+ Add Package</button>
+                </div>
+                <div id="packageList" class="management-grid"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- VEHICLE MODAL -->
+    <div class="modal hidden" id="vehicleModal">
+        <form class="modal-card" id="vehicleForm">
+            <div class="modal-heading">
+                <div>
+                    <p class="eyebrow">FLEET MANAGEMENT</p>
+                    <h2 id="vehicleModalTitle">Add Vehicle</h2>
+                </div>
+                <button type="button" class="close-btn" data-close="vehicleModal">×</button>
+            </div>
+
+            <input type="hidden" id="vehicleId">
+
+            <label>Vehicle Name</label>
+            <input id="vehicleName" required placeholder="e.g. Toyota Prius">
+
+            <div class="two-columns">
+                <div>
+                    <label>Vehicle Type</label>
+                    <input id="vehicleType" required placeholder="e.g. Hybrid Car">
+                </div>
+                <div>
+                    <label>Rate per KM (LKR)</label>
+                    <input id="vehicleRate" type="number" min="0" required>
+                </div>
+                <div>
+                    <label>Passengers</label>
+                    <input id="vehiclePassengers" type="number" min="1" required>
+                </div>
+                <div>
+                    <label>Luggage Capacity</label>
+                    <input id="vehicleLuggage" type="number" min="0" required>
+                </div>
+            </div>
+
+            <label>Description</label>
+            <textarea id="vehicleDescription" rows="3" placeholder="Describe this vehicle"></textarea>
+
+            <label>Features (separate with commas)</label>
+            <input id="vehicleFeatures" placeholder="Air Conditioning, Comfortable Seating">
+
+            <label>Vehicle Photo</label>
+            <input id="vehicleImage" type="file" accept="image/png,image/jpeg,image/webp">
+            <div id="vehicleImagePreview" class="image-preview"></div>
+            <small class="muted">Images are resized before saving. Use a reasonably small photo.</small>
+
+            <label class="check-label">
+                <input id="vehicleAvailable" type="checkbox" checked>
+                Available for booking
+            </label>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" data-close="vehicleModal">Cancel</button>
+                <button type="submit" class="primary-btn">Save Vehicle</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- PACKAGE MODAL -->
+    <div class="modal hidden" id="packageModal">
+        <form class="modal-card" id="packageForm">
+            <div class="modal-heading">
+                <div>
+                    <p class="eyebrow">PACKAGE MANAGEMENT</p>
+                    <h2 id="packageModalTitle">Add Package</h2>
+                </div>
+                <button type="button" class="close-btn" data-close="packageModal">×</button>
+            </div>
+
+            <input type="hidden" id="packageId">
+
+            <label>Package Name</label>
+            <input id="packageName" required placeholder="e.g. Galle City Tour">
+
+            <label>Destination</label>
+            <input id="packageDestination" required placeholder="e.g. Galle">
+
+            <div class="two-columns">
+                <div>
+                    <label>Duration</label>
+                    <input id="packageDuration" required placeholder="e.g. 1 Day">
+                </div>
+                <div>
+                    <label>Price (LKR)</label>
+                    <input id="packagePrice" type="number" min="0" required>
+                </div>
+            </div>
+
+            <label>Description</label>
+            <textarea id="packageDescription" rows="3" placeholder="Describe the package"></textarea>
+
+            <label>Package Photo</label>
+            <input id="packageImage" type="file" accept="image/png,image/jpeg,image/webp">
+            <div id="packageImagePreview" class="image-preview"></div>
+
+            <label class="check-label">
+                <input id="packageActive" type="checkbox" checked>
+                Show this package as active
+            </label>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" data-close="packageModal">Cancel</button>
+                <button type="submit" class="primary-btn">Save Package</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
