@@ -4,10 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>D Travels | Data Migration</title>
+    <title>D Travels | Existing Data Migration</title>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             min-height: 100vh;
@@ -18,6 +23,7 @@
             color: white;
             font-family: Arial, sans-serif;
         }
+
         .panel {
             width: 100%;
             max-width: 520px;
@@ -26,8 +32,22 @@
             border: 1px solid #444;
             border-radius: 14px;
         }
-        h1 { margin-top: 0; }
-        p { color: #bbb; line-height: 1.6; }
+
+        h1 {
+            margin-top: 0;
+            color: #d4ad68;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            margin-top: 10px;
+        }
+
+        p {
+            color: #bbb;
+            line-height: 1.6;
+        }
+
         input, button {
             width: 100%;
             padding: 13px;
@@ -35,11 +55,13 @@
             border-radius: 7px;
             font-size: 15px;
         }
+
         input {
             background: #292929;
             border: 1px solid #555;
             color: white;
         }
+
         button {
             border: 0;
             background: #c49a50;
@@ -47,7 +69,17 @@
             font-weight: bold;
             cursor: pointer;
         }
-        button:disabled { opacity: .5; cursor: not-allowed; }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        #counts {
+            color: #e4bd75;
+            font-weight: bold;
+        }
+
         #status {
             margin-top: 20px;
             padding: 14px;
@@ -56,12 +88,20 @@
             white-space: pre-wrap;
             line-height: 1.6;
         }
-        .counts { color: #e4bd75; font-weight: bold; }
+
+        .note {
+            font-size: 13px;
+            color: #888;
+        }
     </style>
 </head>
+
 <body>
+
 <div class="panel">
+
     <h1>D TRAVELS</h1>
+
     <h2>Existing Data Migration</h2>
 
     <p>
@@ -70,244 +110,524 @@
         Your original browser data will not be deleted.
     </p>
 
-    <p class="counts" id="counts">Checking existing data...</p>
+    <p id="counts">Checking existing data...</p>
 
-    <input id="email" type="email" placeholder="Admin email address">
-    <input id="password" type="password" placeholder="Admin password">
+    <form id="migrationForm">
 
-    <button id="importButton" disabled>
-        Import Existing Data
-    </button>
+        <input
+            id="email"
+            type="email"
+            placeholder="Admin email address"
+            required
+        >
 
-    <div id="status">Please wait...</div>
+        <input
+            id="password"
+            type="password"
+            placeholder="Admin password"
+            required
+        >
+
+        <button id="importButton" type="submit" disabled>
+            Import Existing Data
+        </button>
+
+    </form>
+
+    <div id="status">
+        Please wait...
+    </div>
+
+    <p class="note">
+        Your original browser data will not be deleted during migration.
+    </p>
+
 </div>
 
 <script>
+
+/* =========================================
+   SUPABASE CONFIGURATION
+========================================= */
+
 const SUPABASE_URL =
     "https://tpbkhjorhvcahkhjwvdb.supabase.co";
 
-const SUPABASE_KEY =
+const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_AxWh42L5iGTFumxt__ClWA_YCD0Oxj6";
 
 const ADMIN_UID =
     "5158fecf-f2d8-4f19-8647-0980d34a044e";
 
-const BUCKET = "vehicle-images";
+const STORAGE_BUCKET = "vehicle-images";
 
-const supabase = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
-const fallbackImage =
+const FALLBACK_IMAGE =
     "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1000";
 
+/* IMPORTANT: Use supabaseClient, not supabase */
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+/* =========================================
+   PAGE ELEMENTS
+========================================= */
+
 const statusBox = document.getElementById("status");
+const countsElement = document.getElementById("counts");
 const importButton = document.getElementById("importButton");
+const migrationForm = document.getElementById("migrationForm");
+
+/* =========================================
+   READ EXISTING WEBSITE DATA
+========================================= */
 
 function readOldData(key) {
+
     try {
-        const value = localStorage.getItem(key);
-        if (!value) return [];
-        const parsed = JSON.parse(value);
-        return Array.isArray(parsed) ? parsed : [];
+
+        const savedData = localStorage.getItem(key);
+
+        if (!savedData) {
+            return [];
+        }
+
+        const parsedData = JSON.parse(savedData);
+
+        return Array.isArray(parsedData) ? parsedData : [];
+
     } catch (error) {
-        console.error(error);
+
+        console.error("Data reading error:", error);
+
         return [];
+
     }
+
 }
 
 const oldVehicles = readOldData("dTravelsVehicles");
+
 const oldPackages = readOldData("dTravelsPackages");
 
-document.getElementById("counts").textContent =
-    "Vehicles found: " + oldVehicles.length +
-    " | Packages found: " + oldPackages.length;
+/* =========================================
+   DISPLAY FOUND DATA
+========================================= */
 
-if (oldVehicles.length || oldPackages.length) {
-    statusBox.textContent =
-        "Existing browser data found. Enter your admin login details to continue.";
-    importButton.disabled = false;
-} else {
-    statusBox.textContent =
-        "No saved LocalStorage records were found on this website. Do not worry or change anything yet. We can use another migration method if your vehicles are loaded from the original JavaScript defaults.";
+function checkExistingData() {
+
+    countsElement.textContent =
+        "Vehicles found: " + oldVehicles.length +
+        " | Packages found: " + oldPackages.length;
+
+    if (oldVehicles.length || oldPackages.length) {
+
+        statusBox.textContent =
+            "Existing browser data found!\n\n" +
+            "Your data is ready for migration.\n" +
+            "Enter your administrator login details to continue.";
+
+        importButton.disabled = false;
+
+    } else {
+
+        statusBox.textContent =
+            "No saved LocalStorage records were found.\n\n" +
+            "Your vehicles may be coming directly from the default JavaScript data rather than LocalStorage.\n\n" +
+            "Do not worry. We can migrate those separately.";
+
+        importButton.disabled = true;
+
+    }
+
 }
 
+checkExistingData();
+
+/* =========================================
+   IMAGE UPLOAD
+========================================= */
+
 async function uploadDataImage(dataURL, folder) {
+
     const response = await fetch(dataURL);
-    const blob = await response.blob();
+
+    const originalBlob = await response.blob();
+
+    const objectURL = URL.createObjectURL(originalBlob);
 
     const image = new Image();
-    const objectURL = URL.createObjectURL(blob);
 
     await new Promise((resolve, reject) => {
+
         image.onload = resolve;
         image.onerror = reject;
+
         image.src = objectURL;
+
     });
 
-    const scale = Math.min(1, 1000 / image.width);
+    const maxWidth = 1000;
+
+    const scale = Math.min(1, maxWidth / image.width);
+
     const canvas = document.createElement("canvas");
+
     canvas.width = Math.round(image.width * scale);
+
     canvas.height = Math.round(image.height * scale);
 
-    canvas.getContext("2d").drawImage(
-        image, 0, 0, canvas.width, canvas.height
+    const context = canvas.getContext("2d");
+
+    context.drawImage(
+        image,
+        0,
+        0,
+        canvas.width,
+        canvas.height
     );
 
     URL.revokeObjectURL(objectURL);
 
-    const compressed = await new Promise(resolve =>
-        canvas.toBlob(resolve, "image/jpeg", 0.75)
-    );
+    const compressedBlob = await new Promise(resolve => {
 
-    if (!compressed || compressed.size > 5 * 1024 * 1024) {
-        throw new Error("An image could not be compressed below 5 MB.");
+        canvas.toBlob(
+            resolve,
+            "image/jpeg",
+            0.75
+        );
+
+    });
+
+    if (!compressedBlob) {
+
+        throw new Error("Unable to process an image.");
+
     }
 
-    const path = folder + "/" + crypto.randomUUID() + ".jpg";
+    if (compressedBlob.size > 5 * 1024 * 1024) {
 
-    const { error } = await supabase.storage
-        .from(BUCKET)
-        .upload(path, compressed, {
+        throw new Error("An image exceeds the 5 MB upload limit.");
+
+    }
+
+    const filePath =
+        folder + "/" + crypto.randomUUID() + ".jpg";
+
+    const { error } = await supabaseClient
+        .storage
+        .from(STORAGE_BUCKET)
+        .upload(filePath, compressedBlob, {
             contentType: "image/jpeg",
+            cacheControl: "3600",
             upsert: false
         });
 
-    if (error) throw error;
+    if (error) {
+        throw error;
+    }
 
-    return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+    const { data } = supabaseClient
+        .storage
+        .from(STORAGE_BUCKET)
+        .getPublicUrl(filePath);
+
+    return data.publicUrl;
+
 }
 
-async function prepareImage(value, folder) {
-    let image = value;
+/* =========================================
+   PREPARE IMAGE
+========================================= */
 
-    if (Array.isArray(image)) image = image[0];
+async function prepareImage(image, folder) {
+
+    if (Array.isArray(image)) {
+        image = image[0];
+    }
 
     if (typeof image !== "string" || !image) {
-        return fallbackImage;
+
+        return FALLBACK_IMAGE;
+
     }
 
     if (image.startsWith("data:image/")) {
+
         return await uploadDataImage(image, folder);
+
     }
 
     return image;
+
 }
 
-importButton.addEventListener("click", async () => {
+/* =========================================
+   MIGRATION
+========================================= */
+
+migrationForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
     importButton.disabled = true;
-    statusBox.textContent = "Signing in and checking your database...";
+
+    importButton.textContent = "Importing...";
+
+    statusBox.textContent =
+        "Signing in to Supabase...\nPlease wait.";
 
     try {
-        const email = document.getElementById("email").value.trim();
-        const password = document.getElementById("password").value;
 
-        if (!email || !password) {
-            throw new Error("Enter your admin email and password.");
-        }
+        const email =
+            document.getElementById("email").value.trim();
+
+        const password =
+            document.getElementById("password").value;
+
+        /* ADMIN LOGIN */
 
         const { data: authData, error: authError } =
-            await supabase.auth.signInWithPassword({ email, password });
+            await supabaseClient.auth.signInWithPassword({
+                email,
+                password
+            });
 
-        if (authError) throw authError;
-
-        if (!authData.user || authData.user.id !== ADMIN_UID) {
-            await supabase.auth.signOut();
-            throw new Error("This account is not authorised.");
+        if (authError) {
+            throw authError;
         }
 
-        const { data: existingVehicles, error: vehicleCheckError } =
-            await supabase.from("vehicles").select("id").limit(1);
+        if (
+            !authData.user ||
+            authData.user.id !== ADMIN_UID
+        ) {
 
-        if (vehicleCheckError) throw vehicleCheckError;
+            await supabaseClient.auth.signOut();
+
+            throw new Error(
+                "This account is not authorised to import data."
+            );
+
+        }
+
+        statusBox.textContent =
+            "Administrator verified.\nChecking Supabase database...";
+
+        /* CHECK DATABASE BEFORE IMPORT */
+
+        const { data: existingVehicles, error: vehicleCheckError } =
+            await supabaseClient
+                .from("vehicles")
+                .select("id")
+                .limit(1);
+
+        if (vehicleCheckError) {
+            throw vehicleCheckError;
+        }
 
         const { data: existingPackages, error: packageCheckError } =
-            await supabase.from("packages").select("id").limit(1);
+            await supabaseClient
+                .from("packages")
+                .select("id")
+                .limit(1);
 
-        if (packageCheckError) throw packageCheckError;
+        if (packageCheckError) {
+            throw packageCheckError;
+        }
 
-        if (existingVehicles.length || existingPackages.length) {
+        if (
+            existingVehicles.length > 0 ||
+            existingPackages.length > 0
+        ) {
+
             throw new Error(
                 "Your Supabase database already contains records. " +
                 "Import stopped to prevent duplicate data."
             );
+
         }
 
-        if (!oldVehicles.length && !oldPackages.length) {
-            throw new Error("No saved browser data is available to import.");
+        if (
+            oldVehicles.length === 0 &&
+            oldPackages.length === 0
+        ) {
+
+            throw new Error(
+                "No existing browser data was found to import."
+            );
+
         }
+
+        /* =========================================
+           PREPARE VEHICLES
+        ========================================= */
+
+        statusBox.textContent =
+            "Preparing existing vehicles...";
 
         const vehicleRows = [];
 
         for (const vehicle of oldVehicles) {
+
             const image = await prepareImage(
                 vehicle.image || vehicle.images,
                 "vehicles"
             );
 
             vehicleRows.push({
+
                 name: vehicle.name || "Unnamed Vehicle",
+
                 image,
-                passengers: Number(vehicle.passengers || 4),
-                luggage: Number(vehicle.luggage || 0),
-                type: vehicle.type || vehicle.vehicle_type || "Vehicle",
-                rate: Number(vehicle.rate ?? vehicle.rate_per_km ?? 0),
-                description: vehicle.description || "",
+
+                passengers: Number(
+                    vehicle.passengers || 4
+                ),
+
+                luggage: Number(
+                    vehicle.luggage || 0
+                ),
+
+                type:
+                    vehicle.type ||
+                    vehicle.vehicle_type ||
+                    "Vehicle",
+
+                rate: Number(
+                    vehicle.rate ??
+                    vehicle.rate_per_km ??
+                    0
+                ),
+
+                description:
+                    vehicle.description || "",
+
                 features: Array.isArray(vehicle.features)
                     ? vehicle.features
                     : [],
-                available: vehicle.available !== false &&
-                           vehicle.is_available !== false
+
+                available:
+                    vehicle.available !== false &&
+                    vehicle.is_available !== false
+
             });
+
         }
+
+        /* =========================================
+           PREPARE PACKAGES
+        ========================================= */
+
+        statusBox.textContent =
+            "Preparing existing travel packages...";
 
         const packageRows = [];
 
         for (const item of oldPackages) {
-            const image = await prepareImage(item.image, "packages");
+
+            const image = await prepareImage(
+                item.image,
+                "packages"
+            );
 
             packageRows.push({
+
                 name: item.name || "Travel Package",
+
                 destination: item.destination || "",
+
                 duration: item.duration || "",
+
                 price: Number(item.price || 0),
+
                 description: item.description || "",
+
                 image,
+
                 active: item.active !== false
+
             });
+
         }
 
-        statusBox.textContent = "Importing your existing vehicles and packages...";
+        /* =========================================
+           IMPORT VEHICLES
+        ========================================= */
 
-        if (vehicleRows.length) {
-            const { error } = await supabase
+        if (vehicleRows.length > 0) {
+
+            statusBox.textContent =
+                "Importing " + vehicleRows.length +
+                " vehicles into Supabase...";
+
+            const { error } = await supabaseClient
                 .from("vehicles")
                 .insert(vehicleRows);
 
-            if (error) throw error;
+            if (error) {
+                throw error;
+            }
+
         }
 
-        if (packageRows.length) {
-            const { error } = await supabase
+        /* =========================================
+           IMPORT PACKAGES
+        ========================================= */
+
+        if (packageRows.length > 0) {
+
+            statusBox.textContent =
+                "Importing " + packageRows.length +
+                " travel packages into Supabase...";
+
+            const { error } = await supabaseClient
                 .from("packages")
                 .insert(packageRows);
 
-            if (error) throw error;
+            if (error) {
+                throw error;
+            }
+
         }
 
+        /* =========================================
+           SUCCESS
+        ========================================= */
+
         statusBox.textContent =
-            "SUCCESS!\n\nVehicles imported: " + vehicleRows.length +
-            "\nPackages imported: " + packageRows.length +
-            "\n\nYour original browser data has not been deleted.\n" +
-            "You can now return to your admin dashboard.";
+            "MIGRATION SUCCESSFUL!\n\n" +
+
+            "Vehicles imported: " +
+            vehicleRows.length + "\n" +
+
+            "Packages imported: " +
+            packageRows.length + "\n\n" +
+
+            "Your existing browser data has NOT been deleted.\n\n" +
+
+            "You can now open your D Travels admin dashboard.";
+
+        importButton.textContent = "Import Completed";
 
     } catch (error) {
-        console.error(error);
-        statusBox.textContent = "IMPORT FAILED:\n" + error.message;
+
+        console.error("Migration error:", error);
+
+        statusBox.textContent =
+            "MIGRATION FAILED:\n\n" +
+            error.message;
+
         importButton.disabled = false;
+
+        importButton.textContent = "Try Again";
+
     }
+
 });
+
 </script>
+
 </body>
 </html>
